@@ -45,5 +45,10 @@ function gate(){
  g.innerHTML='<h1>Беларусь вдвоём</h1><p>Открой личную ссылку поездки или введи код доступа.</p><form><input type="password" aria-label="Код доступа" autocomplete="off" required><button class="solid">Открыть поездку</button></form><p role="status"></p>';
  g.querySelector('form').onsubmit=async e=>{e.preventDefault();try{await open(g.querySelector('input').value.trim())}catch{g.querySelector('[role=status]').textContent='Проверь код и подключение.'}};
 }
+// A shared link can target the tab that is already displaying the access form.
+window.addEventListener('hashchange',()=>{
+ const raw=new URLSearchParams(location.hash.slice(1)).get('trip');
+ if(valid(raw) && document.getElementById('gate-content'))location.reload();
+});
 try{await open(new URLSearchParams(location.hash.slice(1)).get('trip')||localStorage.getItem(namespace))}catch{gate()}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
