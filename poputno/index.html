@@ -1,6 +1,45 @@
-<!doctype html><html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#faf8f4"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Попутно · Наша поездка</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.png"><link rel="apple-touch-icon" sizes="180x180" href="./icon.png"><meta name="apple-mobile-web-app-title" content="Попутно">
-<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./modes.css"><script type="module" src="./modes.js"></script>
-</head><body><main class="gate"><div class="brand"><span class="brandmark">✧</span>Попутно<span class="brand-dot">.</span></div><div id="gate-content"><h1>Открываем поездку…</h1></div><noscript>Включи JavaScript, чтобы открыть поездку.</noscript></main></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#183c31">
+<title>Четырка · Карелия, 4–8 января 2027</title>
+<meta name="description" content="Пять дней в зимней Карелии на машине: маршрут из Мурино в Мейери, расписание, места на Яндекс Картах и бюджет на четверых.">
+<link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="preload" as="image" href="./assets/ruskeala-winter.webp">
+<link rel="stylesheet" href="./guide.css">
+<script type="module" src="./guide.js"></script>
+</head>
+<body>
+<a class="skip" href="#plan">К плану поездки</a>
+<header class="mast"><div class="shell mast-inner">
+<a class="brand" href="#top" aria-label="Четырка, наверх"><img src="./assets/mark.svg" width="36" height="36" alt="">Четырка</a>
+<nav aria-label="Основная навигация"><a href="#plan">Маршрут</a><a href="#places">Места на карте</a><a href="#budget">Бюджет</a></nav>
+<button id="share" class="share" type="button"><span data-icon="share"></span><span>Поделиться</span></button>
+</div></header>
+<main id="top" class="shell">
+<section class="hero" aria-labelledby="hero-title">
+<img class="scenery" src="./assets/ruskeala-winter.webp" alt="Заснеженные сосны и светлые мраморные скалы в каньоне Рускеалы" fetchpriority="high" width="1920" height="960">
+<div class="hero-copy"><div class="hero-kind"><span class="marker-line"></span> ПУТЕШЕСТВИЕ НА МАШИНЕ</div>
+<h1 id="hero-title">Зимняя<br><em>Карелия</em></h1>
+<p>Из Мурино к Ладоге. Пять дней среди сосен,<br class="wide"> замёрзших водопадов и мраморных скал.</p>
+<div class="hero-tags"><span><i data-icon="calendar"></i>4–8 января 2027</span><span><i data-icon="people"></i>4 человека</span></div></div>
+<a class="photo-location" href="https://yandex.ru/maps/org/gorny_park_ruskeala/166151252559/" target="_blank" rel="noopener"><i data-icon="pin"></i>Рускеала, Мраморный каньон</a>
+</section>
+<div class="main-grid">
+<section id="plan" class="itinerary" aria-labelledby="plan-title"><h2 id="plan-title">Маршрут по дням</h2><p class="sub">Четыре ночи в Мейери. Время местное, переезды и сеансы указаны ориентировочно.</p>
+<div id="day-tabs" class="day-tabs" role="tablist" aria-label="Выбрать день"></div>
+<div id="day-panel" role="tabpanel" tabindex="0"></div>
+</section>
+<aside class="aside">
+<section class="home-card" id="base"><div class="block-label"><i data-icon="home"></i>ГДЕ ЖИВЁМ</div><h3>Дом в Мейери</h3><p>Целый дом у Ладоги · 70 м²<br>2 отдельные спальни · 4 ночи</p><div class="home-cost"><strong>60 000 ₽</strong><span>на четверых</span></div><a class="base-link" href="https://petrozavodsk.cian.ru/rent/suburban/330466062/?checkin=2027-01-04&amp;checkout=2027-01-08&amp;min_beds=4" target="_blank" rel="noopener">Открыть дом на Циане <i data-icon="external"></i></a><small>Ориентир на 4–8 января. Свободные даты и итоговую цену должен подтвердить хозяин. Залог — 5 000 ₽.</small></section>
+<section id="budget" class="budget"><div class="block-label"><i data-icon="wallet"></i>БЮДЖЕТ ПОЕЗДКИ</div><h3 id="total"></h3><div id="units" class="units" aria-label="Расчёт бюджета"></div><dl id="breakdown"></dl><p id="estimate"></p><details><summary>Как считали</summary><p>Еда — 1 500 ₽ в день на человека: продукты для дома и один приём пищи в кафе. Бензин — около 5 000 ₽ на всю машину при 9 л/100 км и 70 ₽/л. Залог за дом возвратный, в сумму не включён. Билеты и прокат — по тарифам или резервам, указанным в плане.</p></details></section>
+</aside></div>
+<section id="places" class="places" aria-labelledby="places-title"><div class="places-head"><div><div class="block-label"><i data-icon="pin"></i>ЯНДЕКС КАРТЫ</div><h2 id="places-title">Места маршрута</h2><p class="sub">Откройте карточку места и нажмите «Маршрут» в Яндекс Картах.</p></div><label class="filter">Показать<select id="place-filter" aria-label="Фильтр мест по дню"></select></label></div><div id="place-grid" class="place-grid"></div></section>
+</main>
+<footer class="foot"><div class="shell"><a class="brand" href="#top"><img src="./assets/mark.svg" width="27" height="27" alt="">Четырка</a><details><summary>Источники и фотография</summary><div id="sources"></div><p>Фотография «<a href="https://commons.wikimedia.org/wiki/File:20170202_Karelia_Russia.jpg" target="_blank" rel="noopener">20170202 Karelia Russia</a>» — Ksenya Parfenova, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Уменьшена, конвертирована в WebP и кадрируется в шапке. Лицензия сохраняется.</p></details></div></footer>
+<p id="toast" role="status" aria-live="polite"></p>
+<noscript><p>Для расписания и бюджета включите JavaScript. <a href="https://yandex.ru/maps/org/gorny_park_ruskeala/166151252559/">Горный парк Рускеала на Яндекс Картах</a>.</p></noscript>
+</body></html>

@@ -1,1 +1,1 @@
-{"id":"./","name":"Попутно · Наша поездка","short_name":"Попутно","start_url":"./","scope":"./","display":"standalone","background_color":"#faf8f4","theme_color":"#faf8f4","lang":"ru","icons":[{"src":"./icon.png","type":"image/png","sizes":"512x512","purpose":"any maskable"}]}
+{"id":"./","name":"Четырка","short_name":"Четырка","lang":"ru","start_url":"./","scope":"./","display":"standalone","background_color":"#f7f7f1","theme_color":"#183c31","icons":[{"src":"./assets/mark.svg","type":"image/svg+xml","sizes":"any","purpose":"any"}]}

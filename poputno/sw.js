@@ -1,19 +1,14 @@
-const VERSION='poputno-independent-v6';
-const files=['./','./index.html','./app.js','./two-gis.js','./tickets.js','./ticket-store.js','./ticket-sync.js','./event-links.js','./event-notes.js','./budget.js','./calendar.js','./icons.js','./style.css','./modes.js','./modes.css','./manifest.webmanifest','./icon.png','./trip.bin'];
-self.addEventListener('install',e=>e.waitUntil((async()=>{
- const c=await caches.open(VERSION);await c.addAll(files);await self.skipWaiting();
-})()));
-self.addEventListener('activate',e=>e.waitUntil((async()=>{
- for(const name of await caches.keys())if(name.startsWith('poputno-independent-')&&name!==VERSION)await caches.delete(name);
- await self.clients.claim();
-})()));
-const urls=new Set(files.map(s=>new URL(s,self.registration.scope).href));
-self.addEventListener('fetch',e=>{
- if(e.request.method!=='GET')return;
- const incoming=new URL(e.request.url);
- if(e.request.mode==='navigate' && incoming.origin===location.origin && incoming.pathname===new URL('./',self.registration.scope).pathname && incoming.searchParams.has('portrait')){
-   e.respondWith(fetch(e.request).catch(async()=>{const cache=await caches.open(VERSION);return await cache.match('./') || Response.error();}));return;
- }
- if(!urls.has(e.request.url))return;
- e.respondWith((async()=>{const c=await caches.open(VERSION);try{const r=await fetch(e.request);if(r.ok&&!r.redirected&&new URL(r.url).origin===location.origin)await c.put(e.request,r.clone());return r;}catch(err){const r=await c.match(e.request);if(r)return r;throw err;}})());
+const scope = self.registration.scope;
+const cacheName='chet-karelia-2027-v1-'+new URL(scope).pathname;
+const files=['./','./index.html','./guide.css','./guide.js','./route.js','./assets/mark.svg','./assets/ruskeala-winter.webp','./manifest.webmanifest'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('poputno-independent-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{
+  const req=event.request;
+  if(req.method!=='GET'||!req.url.startsWith(scope))return;
+  event.respondWith(fetch(req).catch(async()=>{
+    const cache=await caches.open(cacheName);
+    const stored=await cache.match(req.mode==='navigate'?new URL('./index.html',scope).href:req,{ignoreSearch:true});
+    return stored||Response.error();
+  }));
 });
