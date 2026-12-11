@@ -1,4 +1,4 @@
-const VERSION='poputno-independent-v5';
+const VERSION='poputno-independent-v6';
 const files=['./','./index.html','./app.js','./two-gis.js','./tickets.js','./ticket-store.js','./ticket-sync.js','./event-links.js','./event-notes.js','./budget.js','./calendar.js','./icons.js','./style.css','./modes.js','./modes.css','./manifest.webmanifest','./icon.png','./trip.bin'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(VERSION);await c.addAll(files);await self.skipWaiting();
